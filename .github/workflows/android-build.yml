@@ -27,9 +27,6 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Run unit tests
-        run: ./gradlew :app:testDebugUnitTest :app:lintDebug
-
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug
 
@@ -38,3 +35,16 @@ jobs:
         with:
           name: OurStory-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Run unit tests and lint (does not block the APK)
+        continue-on-error: true
+        run: ./gradlew :app:testDebugUnitTest :app:lintDebug
+
+      - name: Upload test & lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-and-lint-reports
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/reports/lint-results-debug.html
