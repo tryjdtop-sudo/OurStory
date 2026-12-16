@@ -107,7 +107,7 @@ internal fun StoryWidgetContent(story: StoryDay) {
     val accent = ColorProvider(palette.second)
     val foreground = ColorProvider(palette.third)
     val horizontal = if (wide) 19.dp else 13.dp
-    val vertical = if (tall) 14.dp else 9.dp
+    val vertical = if (tall) 12.dp else 8.dp
     val numberSize = when { tall -> 47; wide -> 38; else -> 31 }
     val phraseSize = when { tall -> 18; wide -> 13; else -> 10 }
 
@@ -123,34 +123,52 @@ internal fun StoryWidgetContent(story: StoryDay) {
                 Column(GlanceModifier.defaultWeight()) {
                     Text(
                         context.getString(R.string.widget_verse),
-                        style = TextStyle(color = accent, fontSize = 9.sp,
-                            fontFamily = FontFamily.Serif, fontWeight = FontWeight.Medium),
+                        style = TextStyle(
+                            color = foreground,
+                            fontSize = if (wide) 14.sp else 11.sp,
+                            fontFamily = FontFamily.Serif,
+                            fontWeight = FontWeight.Medium,
+                        ),
                         maxLines = 2,
                     )
                     Text(
                         context.getString(R.string.widget_verse_reference),
-                        style = TextStyle(color = accent, fontSize = 7.sp,
-                            fontWeight = FontWeight.Bold),
+                        style = TextStyle(
+                            color = accent,
+                            fontSize = if (wide) 10.sp else 8.sp,
+                            fontWeight = FontWeight.Bold,
+                        ),
                         maxLines = 1,
                     )
                 }
-                Spacer(GlanceModifier.width(8.dp))
-                val ornament = when (story.settings.effect) {
-                    StoryEffect.STARS -> "✧  ·  ✧"
-                    StoryEffect.PULSE -> "♡  ♥  ♡"
-                    StoryEffect.NONE -> ""
-                }
-                if (ornament.isNotEmpty()) {
-                    Text(
-                        ornament,
-                        style = TextStyle(color = accent, fontSize = if (wide) 15.sp else 11.sp,
-                            fontWeight = FontWeight.Normal),
-                        maxLines = 1,
-                    )
+                Spacer(GlanceModifier.width(if (wide) 8.dp else 4.dp))
+                when (story.settings.effect) {
+                    StoryEffect.STARS -> Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("✧", style = TextStyle(color = accent, fontSize = 17.sp))
+                        Spacer(GlanceModifier.width(3.dp))
+                        Text("✦", style = TextStyle(color = accent, fontSize = 22.sp))
+                        Spacer(GlanceModifier.width(3.dp))
+                        Text("✧", style = TextStyle(color = accent, fontSize = 17.sp))
+                    }
+                    StoryEffect.PULSE -> Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("♡", style = TextStyle(
+                            color = accent, fontSize = 19.sp, fontFamily = FontFamily.SansSerif
+                        ))
+                        Spacer(GlanceModifier.width(3.dp))
+                        // U+FE0E forces a text glyph, avoiding the platform's red emoji heart.
+                        Text("♥︎", style = TextStyle(
+                            color = accent, fontSize = 25.sp, fontFamily = FontFamily.SansSerif
+                        ))
+                        Spacer(GlanceModifier.width(3.dp))
+                        Text("♡", style = TextStyle(
+                            color = accent, fontSize = 19.sp, fontFamily = FontFamily.SansSerif
+                        ))
+                    }
+                    StoryEffect.NONE -> Unit
                 }
             }
 
-            Spacer(GlanceModifier.height(if (tall) 5.dp else 1.dp))
+            Spacer(GlanceModifier.height(if (tall) 4.dp else 1.dp))
             Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
                 Text(
                     story.daysTogether.toString(),
