@@ -1,23 +1,35 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@drawable/widget_merlot" android:gravity="center_vertical"
-    android:orientation="vertical" android:padding="16dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="OUR STORY   ♥" android:textColor="#FFF0F5" android:textSize="10sp"
-        android:letterSpacing="0.12" android:textStyle="bold" />
+    android:orientation="vertical" android:paddingStart="18dp" android:paddingEnd="18dp"
+    android:paddingTop="14dp" android:paddingBottom="14dp">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="bottom">
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="OUR STORY" android:textColor="#FFE9AFC2"
+            android:textSize="9sp" android:textStyle="bold" android:letterSpacing="0.08" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:fontFamily="serif" android:text="42" android:textColor="#FFFFF7"
+            android:text="♡" android:textColor="#FFE9AFC2" android:textSize="18sp" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="bottom" android:orientation="horizontal" android:layout_marginTop="4dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="serif" android:text="51" android:textColor="#FFFFF5F7"
             android:textSize="48sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginStart="10dp" android:layout_marginBottom="8dp"
-            android:text="ДНЯ
-вместе" android:textColor="#F0B7C9" android:textSize="12sp" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginStart="9dp" android:layout_marginBottom="7dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="ДЕНЬ" android:textColor="#FFE9AFC2" android:textSize="9sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="вместе" android:textColor="#FFFFF5F7" android:textSize="11sp" />
+        </LinearLayout>
     </LinearLayout>
     <View android:layout_width="match_parent" android:layout_height="1dp"
-        android:layout_marginTop="4dp" android:background="#80F0B7C9" />
+        android:layout_marginTop="7dp" android:background="#77E9AFC2" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:fontFamily="serif" android:maxLines="2"
-        android:text="Добавьте первую фразу" android:textColor="#FFFFF7" android:textSize="16sp" />
+        android:layout_marginTop="7dp" android:text="ВАША ФРАЗА" android:textColor="#FFE9AFC2"
+        android:textSize="8sp" android:textStyle="bold" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" android:fontFamily="serif" android:maxLines="2"
+        android:text="Здесь будет ваша особенная фраза" android:textColor="#FFFFF5F7" android:textSize="16sp" />
 </LinearLayout>

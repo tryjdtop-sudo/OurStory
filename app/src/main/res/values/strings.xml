@@ -2,9 +2,9 @@
     <string name="app_name">Our Story</string>
     <string name="widget_name">Our Story · Дни вместе</string>
     <string name="widget_description">Дни вместе и ваша фраза из вашего личного альбома.</string>
-    <string name="widget_empty">Добавьте первое слово</string>
+    <string name="widget_empty">Ваша первая фраза появится здесь</string>
     <string name="widget_loading">Обновляем историю…</string>
-    <string name="widget_error">Откройте Our Story, чтобы обновить</string>
+    <string name="widget_error">Откройте приложение, чтобы обновить виджет</string>
     <string name="widget_example_days">42 дня вместе</string>
-    <string name="widget_example_phrase">Добавьте первую фразу</string>
+    <string name="widget_example_phrase">Ваша первая фраза появится здесь</string>
 </resources>
