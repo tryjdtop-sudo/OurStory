@@ -77,12 +77,13 @@ object StoryWidget : GlanceAppWidget(errorUiLayout = R.layout.widget_error) {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val repository = context.storyApp.repository
         val initial = repository.snapshot(ZonedDateTime.now())
-        // Refreshes are event-driven: the boundary alarm/worker signals this flow.
-        // Avoid a permanent 15-second polling loop in the widget process.
-        val data = WidgetRefresh.clockSignals.map { ZonedDateTime.now().truncatedTo(ChronoUnit.MINUTES) }
-            .distinctUntilChanged().flatMapLatest { instant ->
+        // The widget is refreshed by the next phrase/day boundary alarm, not by polling.
+        val data = WidgetRefresh.clockSignals
+            .map { ZonedDateTime.now().truncatedTo(ChronoUnit.MINUTES) }
+            .distinctUntilChanged()
+            .flatMapLatest { instant ->
                 repository.observe(instant).onStart { repository.snapshot(instant) }
-                    .catch { /* Retain the last valid display until the next session. */ }
+                    .catch { /* Keep the last valid display until the next scheduled refresh. */ }
             }
         provideContent {
             val state by remember { data }.collectAsState(initial)
@@ -91,7 +92,7 @@ object StoryWidget : GlanceAppWidget(errorUiLayout = R.layout.widget_error) {
     }
 }
 
-private val Cream = ColorProvider(Color(0xFFFFF3F6))
+private val Cream = ColorProvider(Color(0xFFFFF5F7))
 
 @Composable
 internal fun StoryWidgetContent(story: StoryDay) {
@@ -99,15 +100,25 @@ internal fun StoryWidgetContent(story: StoryDay) {
     val wide = LocalSize.current.width >= 220.dp
     val tall = LocalSize.current.height >= 150.dp
     val noun = StoryClock.dayNoun(story.daysTogether).uppercase()
-    val word = story.currentWord?.text ?: context.getString(R.string.widget_empty)
+    val phrase = story.currentWord?.text ?: context.getString(R.string.widget_empty)
     val decoration = when (story.settings.theme) {
-        StoryThemeId.MERLOT -> R.drawable.widget_merlot to Color(0xFFF0B7C9)
-        StoryThemeId.PLUM -> R.drawable.widget_plum to Color(0xFFE2C9FF)
-        StoryThemeId.MIDNIGHT -> R.drawable.widget_midnight to Color(0xFFC9DDF7)
+        StoryThemeId.MERLOT -> R.drawable.widget_merlot to Color(0xFFE9AFC2)
+        StoryThemeId.PLUM -> R.drawable.widget_plum to Color(0xFFD8BCEB)
+        StoryThemeId.MIDNIGHT -> R.drawable.widget_midnight to Color(0xFFB9D2EA)
     }
     val accent = ColorProvider(decoration.second)
     val horizontal = if (wide) 18.dp else 13.dp
-    val vertical = if (tall) 15.dp else 9.dp
+    val vertical = if (tall) 15.dp else 10.dp
+    val numberSize = when {
+        tall -> 48
+        wide -> 39
+        else -> 32
+    }
+    val phraseSize = when {
+        tall -> 17
+        wide -> 13
+        else -> 10
+    }
 
     Box(
         GlanceModifier.fillMaxSize()
@@ -124,37 +135,53 @@ internal fun StoryWidgetContent(story: StoryDay) {
                     maxLines = 1,
                 )
                 Spacer(GlanceModifier.defaultWeight())
-                Text("♥", style = TextStyle(color = accent, fontSize = 13.sp), maxLines = 1)
+                Text("♡", style = TextStyle(color = accent, fontSize = 17.sp), maxLines = 1)
             }
+
+            Spacer(GlanceModifier.height(if (tall) 5.dp else 1.dp))
             Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
                 Text(
                     story.daysTogether.toString(),
-                    style = TextStyle(color = Cream,
-                        fontSize = (if (tall) 48 else if (wide) 40 else 34).sp,
-                        fontFamily = FontFamily.Serif, fontWeight = FontWeight.Normal),
+                    style = TextStyle(
+                        color = Cream,
+                        fontSize = numberSize.sp,
+                        fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.Normal,
+                    ),
                     maxLines = 1,
                 )
-                Spacer(GlanceModifier.width(8.dp))
-                Column(GlanceModifier.padding(bottom = if (tall) 8.dp else 5.dp)) {
+                Spacer(GlanceModifier.width(9.dp))
+                Column(GlanceModifier.padding(bottom = if (tall) 7.dp else 4.dp)) {
                     Text(noun, style = TextStyle(color = accent, fontSize = 9.sp,
                         fontWeight = FontWeight.Bold), maxLines = 1)
                     Text("вместе", style = TextStyle(color = Cream, fontSize = 11.sp), maxLines = 1)
                 }
             }
-            Box(GlanceModifier.fillMaxWidth().height(1.dp).background(accent)) {}
-            Spacer(GlanceModifier.height(if (tall) 9.dp else 5.dp))
+
+            Spacer(GlanceModifier.height(if (tall) 8.dp else 4.dp))
+            Box(
+                GlanceModifier.fillMaxWidth().height(1.dp).background(
+                    ColorProvider(decoration.second.copy(alpha = 0.48f))
+                )
+            ) {}
+            Spacer(GlanceModifier.height(if (tall) 8.dp else 4.dp))
+
             Text(
-                word,
-                style = TextStyle(color = Cream, fontWeight = FontWeight.Medium,
-                    fontFamily = FontFamily.Serif,
-                    fontSize = (if (tall) 17 else if (wide) 14 else 11).sp),
-                maxLines = if (tall) 3 else 2,
+                if (story.settings.interval == WordInterval.DAY) "ФРАЗА ДНЯ" else "ВАША ФРАЗА",
+                style = TextStyle(color = accent, fontSize = 8.sp, fontWeight = FontWeight.Bold),
+                maxLines = 1,
             )
-            if (tall) {
-                Spacer(GlanceModifier.height(3.dp))
-                Text(if (story.settings.interval == WordInterval.DAY) "ФРАЗА ДНЯ" else "НАША ФРАЗА",
-                    style = TextStyle(color = accent, fontSize = 8.sp), maxLines = 1)
-            }
+            Spacer(GlanceModifier.height(2.dp))
+            Text(
+                phrase,
+                style = TextStyle(
+                    color = Cream,
+                    fontWeight = FontWeight.Medium,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = phraseSize.sp,
+                ),
+                maxLines = if (tall) 2 else 1,
+            )
         }
     }
 }
