@@ -9,4 +9,5 @@
     <string name="widget_example_phrase">Ваша первая фраза появится здесь</string>
     <string name="widget_verse">И Мы сотворили вас парами</string>
     <string name="widget_verse_reference">78:8</string>
+    <string name="widget_hearts_description">Объёмные розовые сердца</string>
 </resources>

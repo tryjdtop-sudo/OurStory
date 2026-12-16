@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <!-- Soft floating hearts behind the hero heart -->
+    <path android:fillColor="#8FEA8AAE" android:pathData="M70,22 C60,7 39,12 40,29 C41,42 58,54 70,63 C82,54 99,42 100,29 C101,12 80,7 70,22 Z"/>
+    <path android:fillColor="#55E58AAA" android:pathData="M275,17 C269,8 256,10 256,21 C256,29 267,38 275,44 C283,38 294,29 294,21 C294,10 281,8 275,17 Z"/>
+    <path android:fillColor="#66E58AAA" android:pathData="M47,126 C41,117 28,119 28,130 C28,138 39,147 47,153 C55,147 66,138 66,130 C66,119 53,117 47,126 Z"/>
+    <path android:fillColor="#66E58AAA" android:pathData="M286,120 C280,111 267,113 267,124 C267,132 278,141 286,147 C294,141 305,132 305,124 C305,113 292,111 286,120 Z"/>
+    <!-- Main glossy rose heart -->
+    <path android:pathData="M181,59 C155,27 111,39 113,76 C115,105 155,137 181,156 C207,137 247,105 249,76 C251,39 207,27 181,59 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="130" android:startY="42"
+                android:endX="214" android:endY="158">
+                <item android:color="#FFFFC8DA" android:offset="0"/>
+                <item android:color="#FFE978A5" android:offset="0.48"/>
+                <item android:color="#FFB83D75" android:offset="1"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soft glossy highlight on the upper-left lobe -->
+    <path android:fillColor="#88FFF0F5"
+        android:pathData="M124,72 C126,48 150,43 166,58 C153,55 141,63 138,78 C135,89 127,91 124,84 Z"/>
+    <path android:fillColor="#44FFFFFF"
+        android:pathData="M144,49 C153,43 164,47 169,55 C160,51 152,53 146,59 Z"/>
+    <!-- Tiny reflected shine -->
+    <path android:fillColor="#66FFF8FA"
+        android:pathData="M133,92 C137,105 151,117 161,124 C148,118 135,106 133,92 Z"/>
+</vector>
