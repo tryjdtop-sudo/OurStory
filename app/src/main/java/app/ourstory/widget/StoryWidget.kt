@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
@@ -141,30 +142,19 @@ internal fun StoryWidgetContent(story: StoryDay) {
                         maxLines = 1,
                     )
                 }
-                Spacer(GlanceModifier.width(if (wide) 8.dp else 4.dp))
-                when (story.settings.effect) {
-                    StoryEffect.STARS -> Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("✧", style = TextStyle(color = accent, fontSize = 17.sp))
-                        Spacer(GlanceModifier.width(3.dp))
-                        Text("✦", style = TextStyle(color = accent, fontSize = 22.sp))
-                        Spacer(GlanceModifier.width(3.dp))
-                        Text("✧", style = TextStyle(color = accent, fontSize = 17.sp))
-                    }
-                    StoryEffect.PULSE -> Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("♡", style = TextStyle(
-                            color = accent, fontSize = 19.sp, fontFamily = FontFamily.SansSerif
-                        ))
-                        Spacer(GlanceModifier.width(3.dp))
-                        // U+FE0E forces a text glyph, avoiding the platform's red emoji heart.
-                        Text("♥︎", style = TextStyle(
-                            color = accent, fontSize = 25.sp, fontFamily = FontFamily.SansSerif
-                        ))
-                        Spacer(GlanceModifier.width(3.dp))
-                        Text("♡", style = TextStyle(
-                            color = accent, fontSize = 19.sp, fontFamily = FontFamily.SansSerif
-                        ))
-                    }
-                    StoryEffect.NONE -> Unit
+                if (story.settings.effect != StoryEffect.NONE) {
+                    Spacer(GlanceModifier.width(if (wide) 7.dp else 3.dp))
+                    Image(
+                        provider = ImageProvider(
+                            if (story.settings.effect == StoryEffect.PULSE) R.drawable.widget_glossy_hearts
+                            else R.drawable.widget_glossy_stars
+                        ),
+                        contentDescription = if (story.settings.effect == StoryEffect.PULSE)
+                            "Розовые объёмные сердца" else "Мягкие декоративные звёзды",
+                        modifier = GlanceModifier
+                            .width(if (wide) 104.dp else 67.dp)
+                            .height(if (wide) 62.dp else 43.dp),
+                    )
                 }
             }
 
