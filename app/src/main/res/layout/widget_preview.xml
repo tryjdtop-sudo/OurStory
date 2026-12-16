@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_merlot" android:gravity="center_vertical"
+    android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="OUR STORY   ♥" android:textColor="#FFF0F5" android:textSize="10sp"
+        android:letterSpacing="0.12" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="bottom">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="serif" android:text="42" android:textColor="#FFFFF7"
+            android:textSize="48sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="10dp" android:layout_marginBottom="8dp"
+            android:text="ДНЯ
+вместе" android:textColor="#F0B7C9" android:textSize="12sp" />
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_marginTop="4dp" android:background="#80F0B7C9" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:fontFamily="serif" android:maxLines="2"
+        android:text="Добавьте первую фразу" android:textColor="#FFFFF7" android:textSize="16sp" />
+</LinearLayout>
