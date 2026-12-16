@@ -126,17 +126,18 @@ internal fun StoryWidgetContent(story: StoryDay) {
                         context.getString(R.string.widget_verse),
                         style = TextStyle(
                             color = foreground,
-                            fontSize = if (wide) 14.sp else 11.sp,
+                            fontSize = if (wide) 15.sp else 12.sp,
                             fontFamily = FontFamily.Serif,
-                            fontWeight = FontWeight.Medium,
+                            fontWeight = FontWeight.Normal,
                         ),
                         maxLines = 2,
                     )
+                    Spacer(GlanceModifier.height(2.dp))
                     Text(
                         context.getString(R.string.widget_verse_reference),
                         style = TextStyle(
                             color = accent,
-                            fontSize = if (wide) 10.sp else 8.sp,
+                            fontSize = if (wide) 11.sp else 9.sp,
                             fontWeight = FontWeight.Bold,
                         ),
                         maxLines = 1,
@@ -150,10 +151,10 @@ internal fun StoryWidgetContent(story: StoryDay) {
                             else R.drawable.widget_glossy_stars
                         ),
                         contentDescription = if (story.settings.effect == StoryEffect.PULSE)
-                            "Розовые объёмные сердца" else "Мягкие декоративные звёзды",
+                            "Парящие розовые сердца" else "Мягкие декоративные звёзды",
                         modifier = GlanceModifier
-                            .width(if (wide) 104.dp else 67.dp)
-                            .height(if (wide) 62.dp else 43.dp),
+                            .width(if (wide) 108.dp else 67.dp)
+                            .height(if (wide) 66.dp else 43.dp),
                     )
                 }
             }

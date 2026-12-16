@@ -1,29 +1,75 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
-    android:width="320dp" android:height="180dp"
-    android:viewportWidth="320" android:viewportHeight="180">
-    <!-- Soft floating hearts behind the hero heart -->
-    <path android:fillColor="#8FEA8AAE" android:pathData="M70,22 C60,7 39,12 40,29 C41,42 58,54 70,63 C82,54 99,42 100,29 C101,12 80,7 70,22 Z"/>
-    <path android:fillColor="#55E58AAA" android:pathData="M275,17 C269,8 256,10 256,21 C256,29 267,38 275,44 C283,38 294,29 294,21 C294,10 281,8 275,17 Z"/>
-    <path android:fillColor="#66E58AAA" android:pathData="M47,126 C41,117 28,119 28,130 C28,138 39,147 47,153 C55,147 66,138 66,130 C66,119 53,117 47,126 Z"/>
-    <path android:fillColor="#66E58AAA" android:pathData="M286,120 C280,111 267,113 267,124 C267,132 278,141 286,147 C294,141 305,132 305,124 C305,113 292,111 286,120 Z"/>
-    <!-- Main glossy rose heart -->
-    <path android:pathData="M181,59 C155,27 111,39 113,76 C115,105 155,137 181,156 C207,137 247,105 249,76 C251,39 207,27 181,59 Z">
+    android:width="320dp"
+    android:height="190dp"
+    android:viewportWidth="320"
+    android:viewportHeight="190">
+
+    <!-- Delicate orbit: a quiet rose-gold thread tying the floating hearts together. -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#55E7B4C4"
+        android:strokeWidth="1.15"
+        android:pathData="M34,103 C48,20 150,5 231,37 C303,66 310,132 251,158 C191,185 91,158 54,125" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#33FFE4EF"
+        android:strokeWidth="0.65"
+        android:pathData="M54,119 C82,53 167,30 239,58" />
+
+    <!-- A few soft points of light along the orbit. -->
+    <path android:fillColor="#BFEFC8D8" android:pathData="M49,46 C52,42 55,42 58,46 C55,49 52,49 49,46 Z" />
+    <path android:fillColor="#88F8DDE8" android:pathData="M281,139 C284,135 287,135 290,139 C287,142 284,142 281,139 Z" />
+    <path android:fillColor="#99FFF1F6" android:pathData="M228,22 C230,17 232,17 234,22 C232,25 230,25 228,22 Z" />
+
+    <!-- Small floating heart, upper left. -->
+    <path android:pathData="M92,49 C84,38 68,40 69,53 C70,64 83,73 92,80 C101,73 114,64 115,53 C116,40 100,38 92,49 Z">
         <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="130" android:startY="42"
-                android:endX="214" android:endY="158">
-                <item android:color="#FFFFC8DA" android:offset="0"/>
-                <item android:color="#FFE978A5" android:offset="0.48"/>
-                <item android:color="#FFB83D75" android:offset="1"/>
+            <gradient android:type="linear" android:startX="75" android:startY="42"
+                android:endX="108" android:endY="78">
+                <item android:color="#DDF7C7D9" android:offset="0"/>
+                <item android:color="#B7D987A9" android:offset="1"/>
             </gradient>
         </aapt:attr>
     </path>
-    <!-- Soft glossy highlight on the upper-left lobe -->
-    <path android:fillColor="#88FFF0F5"
-        android:pathData="M124,72 C126,48 150,43 166,58 C153,55 141,63 138,78 C135,89 127,91 124,84 Z"/>
+
+    <!-- Main floating heart: softer rose, not neon, with a restrained glass highlight. -->
+    <path android:pathData="M211,71 C194,47 161,51 163,79 C164,101 190,121 211,137 C232,121 258,101 259,79 C261,51 228,47 211,71 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="174" android:startY="55"
+                android:endX="241" android:endY="135">
+                <item android:color="#FFF4C2D6" android:offset="0"/>
+                <item android:color="#FFE39AB8" android:offset="0.48"/>
+                <item android:color="#FFC4779A" android:offset="1"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#77FFF5F8"
+        android:pathData="M170,78 C173,59 190,56 201,68 C190,65 180,73 178,85 C176,93 171,94 169,88 Z" />
     <path android:fillColor="#44FFFFFF"
-        android:pathData="M144,49 C153,43 164,47 169,55 C160,51 152,53 146,59 Z"/>
-    <!-- Tiny reflected shine -->
-    <path android:fillColor="#66FFF8FA"
-        android:pathData="M133,92 C137,105 151,117 161,124 C148,118 135,106 133,92 Z"/>
+        android:pathData="M181,62 C189,56 198,59 202,65 C194,62 188,64 183,69 Z" />
+
+    <!-- Two smaller hearts lower on the orbit, with varied scale and opacity. -->
+    <path android:pathData="M62,119 C56,111 44,113 45,123 C45,131 55,138 62,144 C69,138 79,131 79,123 C80,113 68,111 62,119 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="48" android:startY="114"
+                android:endX="75" android:endY="143">
+                <item android:color="#BFEFC0D3" android:offset="0"/>
+                <item android:color="#88C8799B" android:offset="1"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M279,105 C273,97 261,99 262,109 C262,117 272,124 279,130 C286,124 296,117 296,109 C297,99 285,97 279,105 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="265" android:startY="100"
+                android:endX="292" android:endY="129">
+                <item android:color="#C9F5C4D8" android:offset="0"/>
+                <item android:color="#88C8799B" android:offset="1"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- A tiny distant heart adds depth without competing with the verse. -->
+    <path android:fillColor="#66E6A7BF"
+        android:pathData="M151,27 C146,20 136,22 137,30 C137,36 145,42 151,47 C157,42 165,36 165,30 C166,22 156,20 151,27 Z" />
 </vector>
