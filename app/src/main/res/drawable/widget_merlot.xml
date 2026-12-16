@@ -1,5 +1,11 @@
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <corners android:radius="23dp" />
-    <gradient android:angle="315" android:startColor="#422738" android:centerColor="#30202C" android:endColor="#221922" />
-    <stroke android:width="1dp" android:color="#80576B" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="23dp" />
+            <gradient android:angle="315" android:startColor="#492A3B"
+                android:centerColor="#30202C" android:endColor="#241A25" />
+            <stroke android:width="1dp" android:color="#805B70" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/widget_editorial_waves" />
+</layer-list>

@@ -13,8 +13,8 @@ android {
         applicationId = "app.ourstory"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.2.1"
+        versionCode = 5
+        versionName = "1.2.2"
         vectorDrawables.useSupportLibrary = true
     }
 
@@ -42,7 +42,6 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
-    // Android resources and real RemoteViews are exercised in host-side integration tests.
     testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("androidx.work:work-testing:2.10.0")
 }
