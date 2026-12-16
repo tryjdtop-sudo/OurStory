@@ -7,4 +7,6 @@
     <string name="widget_error">Откройте приложение, чтобы обновить виджет</string>
     <string name="widget_example_days">42 дня вместе</string>
     <string name="widget_example_phrase">Ваша первая фраза появится здесь</string>
+    <string name="widget_verse">И Мы сотворили вас парами</string>
+    <string name="widget_verse_reference">78:8</string>
 </resources>

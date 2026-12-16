@@ -41,6 +41,7 @@ import app.ourstory.MainActivity
 import app.ourstory.R
 import app.ourstory.model.StoryClock
 import app.ourstory.model.StoryDay
+import app.ourstory.model.StoryEffect
 import app.ourstory.model.StoryThemeId
 import app.ourstory.model.WordInterval
 import app.ourstory.storyApp
@@ -91,8 +92,6 @@ object StoryWidget : GlanceAppWidget(errorUiLayout = R.layout.widget_error) {
     }
 }
 
-private val Ivory = ColorProvider(Color(0xFFFFF3F0))
-
 @Composable
 internal fun StoryWidgetContent(story: StoryDay) {
     val context = LocalContext.current
@@ -121,15 +120,34 @@ internal fun StoryWidgetContent(story: StoryDay) {
     ) {
         Column(GlanceModifier.fillMaxWidth()) {
             Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "OUR STORY",
-                    style = TextStyle(color = accent, fontSize = 9.sp,
-                        fontWeight = FontWeight.Bold),
-                    maxLines = 1,
-                )
-                Spacer(GlanceModifier.defaultWeight())
-                // A tiny editorial star replaces the oversized, literal heart icon.
-                Text("✧", style = TextStyle(color = accent, fontSize = 17.sp), maxLines = 1)
+                Column(GlanceModifier.defaultWeight()) {
+                    Text(
+                        context.getString(R.string.widget_verse),
+                        style = TextStyle(color = accent, fontSize = 9.sp,
+                            fontFamily = FontFamily.Serif, fontWeight = FontWeight.Medium),
+                        maxLines = 2,
+                    )
+                    Text(
+                        context.getString(R.string.widget_verse_reference),
+                        style = TextStyle(color = accent, fontSize = 7.sp,
+                            fontWeight = FontWeight.Bold),
+                        maxLines = 1,
+                    )
+                }
+                Spacer(GlanceModifier.width(8.dp))
+                val ornament = when (story.settings.effect) {
+                    StoryEffect.STARS -> "✧  ·  ✧"
+                    StoryEffect.PULSE -> "♡  ♥  ♡"
+                    StoryEffect.NONE -> ""
+                }
+                if (ornament.isNotEmpty()) {
+                    Text(
+                        ornament,
+                        style = TextStyle(color = accent, fontSize = if (wide) 15.sp else 11.sp,
+                            fontWeight = FontWeight.Normal),
+                        maxLines = 1,
+                    )
+                }
             }
 
             Spacer(GlanceModifier.height(if (tall) 5.dp else 1.dp))
@@ -155,7 +173,7 @@ internal fun StoryWidgetContent(story: StoryDay) {
             Spacer(GlanceModifier.height(if (tall) 7.dp else 4.dp))
             Box(
                 GlanceModifier.fillMaxWidth().height(1.dp).background(
-                    ColorProvider(palette.second.copy(alpha = 0.42f))
+                    ColorProvider(palette.second.copy(alpha = 0.34f))
                 )
             ) {}
             Spacer(GlanceModifier.height(if (tall) 7.dp else 4.dp))
